@@ -1,8 +1,16 @@
 <Solution>
-  <Project Path="LIB_BDD_PERSONNES/LIB_BDD_PERSONNES.csproj" />
-  <Project Path="SQL_PERSONNE/SQL_PERSONNE.sqlproj" Id="6a81514f-d1c3-40db-a1a6-a9787d632a84">
-    <Build />
-    <Deploy />
-  </Project>
-  <Project Path="TEST_LIB_BDD/TEST_LIB_BDD.csproj" />
+  <Folder Name="/A/">
+    <Project Path="LIB_BDD_PERSONNES/LIB_BDD_PERSONNES.csproj" />
+    <Project Path="SQL_PERSONNE/SQL_PERSONNE.sqlproj" Id="6a81514f-d1c3-40db-a1a6-a9787d632a84">
+      <Build />
+      <Deploy />
+    </Project>
+    <Project Path="TEST_LIB_BDD/TEST_LIB_BDD.csproj" />
+  </Folder>
+  <Folder Name="/C/">
+    <Project Path="COORDINATION/COORDINATION.csproj" Id="9ff43b1f-2916-4b49-be65-9ca908f92202" />
+  </Folder>
+  <Folder Name="/P/">
+    <Project Path="IHM_PERSONNES/IHM_PERSONNES.csproj" Id="8e0af143-dccf-4c7f-8671-8475f7796889" />
+  </Folder>
 </Solution>
