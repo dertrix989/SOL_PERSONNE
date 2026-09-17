@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="LIB_BDD_PERSONNES/LIB_BDD_PERSONNES.csproj" />
+  <Project Path="SQL_PERSONNE/SQL_PERSONNE.sqlproj" Id="6a81514f-d1c3-40db-a1a6-a9787d632a84">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="TEST_LIB_BDD/TEST_LIB_BDD.csproj" />
+</Solution>
