@@ -10,7 +10,7 @@ namespace TEST_LIB_BDD
             //Faker Generateur = new Faker("fr");
             BDD_PERSONNES Base = new BDD_PERSONNES();
 
-            //Base.Delete_All();
+            Base.Delete_All();
 
             //for (int index = 0; index < 100; index++)
             //{

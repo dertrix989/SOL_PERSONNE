@@ -3,32 +3,183 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:IHM_PERSONNES" xmlns:coordination="clr-namespace:COORDINATION;assembly=COORDINATION" d:DataContext="{d:DesignInstance Type=coordination:COORDINATION}"
+        xmlns:local="clr-namespace:IHM_PERSONNES"
+        xmlns:coordination="clr-namespace:COORDINATION;assembly=COORDINATION"
+        d:DataContext="{d:DesignInstance Type=coordination:COORDINATION}"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="Gestion des personnes" Height="550" Width="900"
+        MinHeight="450" MinWidth="700"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F5F7"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+
+        <!-- Palette -->
+        <SolidColorBrush x:Key="ColorPrimary" Color="#2D6CDF"/>
+        <SolidColorBrush x:Key="ColorDanger" Color="#E0483C"/>
+        <SolidColorBrush x:Key="ColorBorder" Color="#E1E3E8"/>
+        <SolidColorBrush x:Key="ColorTextPrimary" Color="#1F2430"/>
+        <SolidColorBrush x:Key="ColorTextSecondary" Color="#6B7280"/>
+
+        <!-- Titre de section -->
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource ColorTextPrimary}"/>
+            <Setter Property="Margin" Value="2,0,0,8"/>
+        </Style>
+
+        <!-- ListBox épurée, style carte -->
+        <Style x:Key="CardListBox" TargetType="ListBox">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="{StaticResource ColorBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="6"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ScrollViewer Padding="{TemplateBinding Padding}" Focusable="False">
+                                <ItemsPresenter/>
+                            </ScrollViewer>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CardListBoxItem" TargetType="ListBoxItem">
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="Margin" Value="0,2"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="{StaticResource ColorTextPrimary}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="Bd" Background="Transparent" CornerRadius="5" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#F0F4FC"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#E4ECFC"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Boutons -->
+        <Style x:Key="BaseButton" TargetType="Button">
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Padding" Value="16,0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,0,10,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.88"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.75"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+            <Setter Property="Background" Value="{StaticResource ColorPrimary}"/>
+        </Style>
+
+        <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+            <Setter Property="Background" Value="{StaticResource ColorDanger}"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid Margin="24">
         <Grid.RowDefinitions>
-            <RowDefinition Height="*"></RowDefinition>
-            <RowDefinition Height="350"></RowDefinition>
-            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition></ColumnDefinition>
-            <ColumnDefinition></ColumnDefinition>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="24"/>
+            <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <ListBox d:ItemsSource="{d:SampleData ItemCount=5}" Margin="0,42,10,0" Grid.Column="0" Grid.Row="1"
-                 ItemsSource="{Binding liste_personnes}">
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <Label Content="{Binding Nom}"></Label>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
-        <ListBox Grid.Column="1" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="10,42,0,0" Grid.Row="1"/>
 
+        <!-- Titre -->
+        <TextBlock Grid.Row="0" Grid.ColumnSpan="3"
+                   Text="Gestion des personnes"
+                   FontSize="20" FontWeight="Bold"
+                   Foreground="{StaticResource ColorTextPrimary}"
+                   Margin="0,0,0,20"/>
 
+        <!-- Colonne Personnes (liste_personnes) -->
+        <Grid Grid.Row="1" Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
 
+            <TextBlock Grid.Row="0" Text="Personnes" Style="{StaticResource SectionTitle}"/>
 
+            <ListBox Grid.Row="1"
+                     ItemsSource="{Binding liste_personnes}"
+                     Style="{StaticResource CardListBox}"
+                     ItemContainerStyle="{StaticResource CardListBoxItem}"
+                     SelectedItem="{Binding personne_select}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Nom}"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+
+        <Grid Grid.Row="1" Grid.Column="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="Notre liste" Style="{StaticResource SectionTitle}"/>
+
+            <ListBox Grid.Row="1"
+                     Style="{StaticResource CardListBox}"
+                     ItemContainerStyle="{StaticResource CardListBoxItem}"
+                     d:ItemsSource="{d:SampleData ItemCount=5}"/>
+        </Grid>
+
+        <!-- Barre d'actions : Ajouter / Modifier / Supprimer -->
+        <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal" Margin="0,18,0,0">
+            <Button x:Name="BtnAjouter" Content="Ajouter" Style="{StaticResource PrimaryButton}"
+                    Click="BtnAjouter_Click"/>
+            <Button x:Name="BtnModifier" Content="Modifier" Style="{StaticResource PrimaryButton}"
+                    Click="BtnModifier_Click"/>
+            <Button x:Name="BtnSupprimer" Content="Supprimer" Style="{StaticResource DangerButton}" Margin="0"
+                    Click="BtnSupprimer_Click"/>
+        </StackPanel>
 
     </Grid>
 </Window>

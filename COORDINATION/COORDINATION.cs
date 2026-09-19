@@ -15,10 +15,27 @@ namespace COORDINATION
 			}
 		}
 
+		private PERSONNE _personne_select;
+
+		public PERSONNE personne_select
+		{
+			get { return _personne_select; }
+			set {
+				_personne_select = value; 
+				
+			}
+		}
+
 		public void Charge_Liste_Personnes()
 		{
 			liste_personnes = Base.Get_All_Personnes();
 		}
 
+
+		public void Ajoute_Personne(string P_nom, string P_prenom)
+		{
+			Base.Ajouter_Personne(P_nom, P_prenom);
+			Charge_Liste_Personnes();
+		}
 	}
 }
