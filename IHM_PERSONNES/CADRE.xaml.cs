@@ -50,23 +50,54 @@ namespace IHM_PERSONNES
 
         private void BtnAjouter_Click(object sender, RoutedEventArgs e)
         {
-             Afficher_Fenetre_Ajouter(Fenetre_Ajouter);
+            try
+            {
+                Afficher_Fenetre_Ajouter(Fenetre_Ajouter);
+                this.IsEnabled = false;
+
+            }
+            catch (Exception E)
+            {
+                MessageBox.Show(E.Message);
+            }
 
         }
 
         private void BtnModifier_Click(object sender, RoutedEventArgs e)
         {
-            if (La_Coordination.personne_select != null)
+            try
             {
+                if (La_Coordination.personne_select == null)
+                {
+                    throw new Exception("erreur : vous devez selectionne une personne dans la liste");
+                }
                 Afficher_Fenetre_Modifier(Fenetre_Modifier);
+                this.IsEnabled = false;
+
             }
+            catch (Exception E)
+            {
+                MessageBox.Show(E.Message);
+            }
+
         }
 
         private void BtnSupprimer_Click(object sender, RoutedEventArgs e)
         {
-            if (La_Coordination.personne_select != null)
+
+            try
             {
+                if (La_Coordination.personne_select == null)
+                {
+                    throw new Exception("erreur : vous devez selectionne une personne dans la liste");
+                }
                 Afficher_Fenetre_Supprimer(Fenetre_Supprimer);
+                this.IsEnabled = false;
+
+            }
+            catch (Exception E)
+            {
+                MessageBox.Show(E.Message);
             }
         }
     }

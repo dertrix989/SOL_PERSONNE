@@ -27,9 +27,17 @@ namespace IHM_PERSONNES
 
         private void BtnSupprimer_Click(object sender, RoutedEventArgs e)
         {   
-            
-            var id = Fenetre_Principal.La_Coordination.personne_select.Id;
-            Fenetre_Principal.La_Coordination.Supprimer_Personnes(id);
+            try
+            {
+                var id = Fenetre_Principal.La_Coordination.personne_select.Id;
+                Fenetre_Principal.La_Coordination.Supprimer_Personnes(id);
+                Fenetre_Principal.IsEnabled = true;
+                this.Close();
+            }
+            catch(Exception E)
+            {
+                MessageBox.Show(E.Message);
+            }
         }
     }
 }

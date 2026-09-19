@@ -26,11 +26,25 @@ namespace IHM_PERSONNES
         }
 
         private void BtnModifier_Click(object sender, RoutedEventArgs e)
-        {
-            var id = Fenetre_Principal.La_Coordination.personne_select.Id;
-         
-            if (TxtNom.Text != string.Empty && TxtPrenom.Text != string.Empty)
-                Fenetre_Principal.La_Coordination.Modifier_Personne(id,TxtNom.Text, TxtPrenom.Text);
+        {   
+
+            try
+            {   
+                var id = Fenetre_Principal.La_Coordination.personne_select.Id;
+                if (TxtNom.Text == string.Empty || TxtPrenom.Text == string.Empty)
+                {
+                    throw new Exception("Erreur : les champs nom et prenom ne peuvent pas être vide !");
+                }
+                Fenetre_Principal.La_Coordination.Modifier_Personne(id, TxtNom.Text, TxtPrenom.Text);
+                Fenetre_Principal.IsEnabled = true;
+                this.Close();
+
+            }
+            catch (Exception E)
+            {
+                MessageBox.Show(E.Message);
+            }
+
         }
 
 

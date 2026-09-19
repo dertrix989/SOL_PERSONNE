@@ -27,11 +27,22 @@ namespace IHM_PERSONNES
         }
 
         private void BtnValider_Click(object sender, RoutedEventArgs e)
-        {
-            if (TxtNom.Text != string.Empty && TxtPrenom.Text != string.Empty)
+        {   
+            try
             {
+                if (TxtNom.Text == string.Empty || TxtPrenom.Text == string.Empty)
+                {
+                    throw new Exception("erreur : le nom ou le prenom ne peuvent pas être vide");
+                }
                 Fenetre_Principal.La_Coordination.Ajoute_Personne(TxtNom.Text, TxtPrenom.Text);
+                Fenetre_Principal.IsEnabled = true;
+                this.Close();
             }
+            catch (Exception E)
+            {
+                MessageBox.Show(E.Message);
+            }
+
 
         }
     }
