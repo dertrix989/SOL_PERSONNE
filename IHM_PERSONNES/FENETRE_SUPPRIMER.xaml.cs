@@ -1,0 +1,35 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Shapes;
+
+namespace IHM_PERSONNES
+{
+    /// <summary>
+    /// Logique d'interaction pour FENETRE_SUPPRIMER.xaml
+    /// </summary>
+    public partial class FENETRE_SUPPRIMER : Window
+    {
+        public CADRE Fenetre_Principal;
+        public FENETRE_SUPPRIMER(CADRE P_Cadre)
+        {
+            DataContext = P_Cadre.La_Coordination;
+            Fenetre_Principal = P_Cadre;
+            InitializeComponent();
+        }
+
+        private void BtnSupprimer_Click(object sender, RoutedEventArgs e)
+        {   
+            
+            var id = Fenetre_Principal.La_Coordination.personne_select.Id;
+            Fenetre_Principal.La_Coordination.Supprimer_Personnes(id);
+        }
+    }
+}

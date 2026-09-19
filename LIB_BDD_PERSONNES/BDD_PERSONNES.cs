@@ -61,9 +61,9 @@ namespace LIB_BDD_PERSONNES
         {
             using SqlConnection Base = new SqlConnection(CHAINE_CONNEXION);
 
-            var rqt = "UPDATE personne set nom = @NOM,prenom = @PRENOM";
+            var rqt = "UPDATE personne set nom = @NOM,prenom = @PRENOM where id = @ID";
 
-            Base.Execute(rqt, new {NOM = P_nom, PRENOM = P_prenom});
+            Base.Execute(rqt, new {NOM = P_nom, PRENOM = P_prenom, ID = P_id});
 
         }
 

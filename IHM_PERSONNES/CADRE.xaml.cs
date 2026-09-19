@@ -19,6 +19,9 @@ namespace IHM_PERSONNES
     {   
         public COORDINATION.COORDINATION La_Coordination = new COORDINATION.COORDINATION();
         FENETRE_AJOUTER Fenetre_Ajouter;
+        FENETRE_MODIFIER Fenetre_Modifier;
+        FENETRE_SUPPRIMER Fenetre_Supprimer;
+
 
         public CADRE()
         {
@@ -33,6 +36,18 @@ namespace IHM_PERSONNES
             P_Fenetre.Show();
         }
 
+        public void Afficher_Fenetre_Modifier(Window P_Fenetre)
+        {
+            P_Fenetre = new FENETRE_MODIFIER(this);
+            P_Fenetre.Show();
+        }
+
+        public void Afficher_Fenetre_Supprimer(Window P_Fenetre)
+        {
+            P_Fenetre = new FENETRE_SUPPRIMER(this);
+            P_Fenetre.Show();
+        }
+
         private void BtnAjouter_Click(object sender, RoutedEventArgs e)
         {
              Afficher_Fenetre_Ajouter(Fenetre_Ajouter);
@@ -41,12 +56,18 @@ namespace IHM_PERSONNES
 
         private void BtnModifier_Click(object sender, RoutedEventArgs e)
         {
-
+            if (La_Coordination.personne_select != null)
+            {
+                Afficher_Fenetre_Modifier(Fenetre_Modifier);
+            }
         }
 
         private void BtnSupprimer_Click(object sender, RoutedEventArgs e)
         {
-
+            if (La_Coordination.personne_select != null)
+            {
+                Afficher_Fenetre_Supprimer(Fenetre_Supprimer);
+            }
         }
     }
 }

@@ -1,0 +1,110 @@
+﻿<Window x:Class="IHM_PERSONNES.FENETRE_MODIFIER"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:IHM_PERSONNES" xmlns:coordination="clr-namespace:COORDINATION;assembly=COORDINATION" d:DataContext="{d:DesignInstance Type=coordination:COORDINATION}"
+        mc:Ignorable="d"
+        Title="Modifier une personne"
+        SizeToContent="WidthAndHeight"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F5F7"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+
+        <SolidColorBrush x:Key="ColorPrimary" Color="#2D6CDF"/>
+        <SolidColorBrush x:Key="ColorBorder" Color="#E1E3E8"/>
+        <SolidColorBrush x:Key="ColorTextPrimary" Color="#1F2430"/>
+        <SolidColorBrush x:Key="ColorTextSecondary" Color="#6B7280"/>
+
+        <Style x:Key="FieldLabel" TargetType="Label">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource ColorTextSecondary}"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+        </Style>
+
+        <Style x:Key="FieldTextBox" TargetType="TextBox">
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Padding" Value="8,0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="BorderBrush" Value="{StaticResource ColorBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="White"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="20,0"/>
+            <Setter Property="Background" Value="{StaticResource ColorPrimary}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.88"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.75"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+
+    <Border Background="White" CornerRadius="10" Padding="28" Margin="16">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="20" ShadowDepth="0" Opacity="0.15" Color="#000000"/>
+        </Border.Effect>
+
+        <StackPanel Width="280">
+
+            <TextBlock Text="Modifier une personne"
+                       FontSize="17" FontWeight="Bold"
+                       Foreground="{StaticResource ColorTextPrimary}"
+                       Margin="0,0,0,20"/>
+
+            <Label Content="Nom" Style="{StaticResource FieldLabel}"/>
+            <TextBox x:Name="TxtNom" Style="{StaticResource FieldTextBox}" Margin="0,0,0,14"
+                     Text="{Binding personne_select.Nom}"/>
+
+            <Label Content="Prénom" Style="{StaticResource FieldLabel}"/>
+            <TextBox x:Name="TxtPrenom" Style="{StaticResource FieldTextBox}" Margin="0,0,0,22"
+                     Text="{Binding personne_select.Prenom}"/>
+
+            <Button x:Name="BtnModifier" Content="Modifier"
+                    Style="{StaticResource PrimaryButton}"
+                    HorizontalAlignment="Right"
+                    Click="BtnModifier_Click"/>
+
+        </StackPanel>
+    </Border>
+</Window>

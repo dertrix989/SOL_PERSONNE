@@ -37,5 +37,17 @@ namespace COORDINATION
 			Base.Ajouter_Personne(P_nom, P_prenom);
 			Charge_Liste_Personnes();
 		}
+
+		public void Modifier_Personne(int P_id, string P_nom, string P_prenom)
+		{
+			Base.Modifier_Personne(P_id, P_nom, P_prenom);
+			Charge_Liste_Personnes();
+		}
+
+		public void Supprimer_Personnes(int P_id)
+		{
+			Base.Suprimer_Personne(P_id);
+			Charge_Liste_Personnes();
+		}
 	}
 }
