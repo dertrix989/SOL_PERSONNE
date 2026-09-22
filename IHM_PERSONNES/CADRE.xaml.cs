@@ -35,9 +35,11 @@ namespace IHM_PERSONNES
         {
             try
             {
+                tbx_connexion.Text = "CONNEXION....";
                 Cursor = Cursors.Wait;
                 await La_Coordination.Charge_Liste_Personnes();
                 Cursor = Cursors.Cross;
+                tbx_connexion.Text = "CONNECTE";
 
             }
             catch (Exception E)

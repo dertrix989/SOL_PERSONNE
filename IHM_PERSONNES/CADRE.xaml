@@ -164,12 +164,9 @@
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
-            <TextBlock Grid.Row="0" Text="Notre liste" Style="{StaticResource SectionTitle}"/>
+            <TextBlock Grid.Row="0"  Style="{StaticResource SectionTitle}" x:Name="tbx_connexion"/>
 
-            <ListBox Grid.Row="1"
-                     Style="{StaticResource CardListBox}"
-                     ItemContainerStyle="{StaticResource CardListBoxItem}"
-                     d:ItemsSource="{d:SampleData ItemCount=5}"/>
+
         </Grid>
 
         <!-- Barre d'actions : Ajouter / Modifier / Supprimer -->
