@@ -23,13 +23,29 @@ namespace IHM_PERSONNES
         FENETRE_SUPPRIMER Fenetre_Supprimer;
 
 
+
         public CADRE()
         {
             DataContext = La_Coordination;
-            La_Coordination.Charge_Liste_Personnes();
             InitializeComponent();
             
         }
+
+        private async void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Cursor = Cursors.Wait;
+                await La_Coordination.Charge_Liste_Personnes();
+                Cursor = Cursors.Cross;
+
+            }
+            catch (Exception E)
+            {
+                MessageBox.Show(E.Message);
+            }
+        }
+
         public void Afficher_Fenetre_Ajouter(Window P_Fenetre)
         {
             P_Fenetre = new FENETRE_AJOUTER(this);
@@ -100,5 +116,7 @@ namespace IHM_PERSONNES
                 MessageBox.Show(E.Message);
             }
         }
+
+
     }
 }

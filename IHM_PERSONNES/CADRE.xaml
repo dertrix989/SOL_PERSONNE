@@ -11,7 +11,8 @@
         MinHeight="450" MinWidth="700"
         WindowStartupLocation="CenterScreen"
         Background="#F4F5F7"
-        FontFamily="Segoe UI">
+        FontFamily="Segoe UI"
+        Loaded="Window_Loaded">
 
     <Window.Resources>
 

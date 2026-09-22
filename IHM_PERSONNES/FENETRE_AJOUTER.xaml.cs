@@ -26,7 +26,7 @@ namespace IHM_PERSONNES
             InitializeComponent();
         }
 
-        private void BtnValider_Click(object sender, RoutedEventArgs e)
+        private async void BtnValider_Click(object sender, RoutedEventArgs e)
         {   
             try
             {
@@ -34,7 +34,9 @@ namespace IHM_PERSONNES
                 {
                     throw new Exception("erreur : le nom ou le prenom ne peuvent pas être vide");
                 }
-                Fenetre_Principal.La_Coordination.Ajoute_Personne(TxtNom.Text, TxtPrenom.Text);
+                Cursor = Cursors.Wait;
+                await Fenetre_Principal.La_Coordination.Ajoute_Personne(TxtNom.Text, TxtPrenom.Text);
+                Cursor = Cursors.Arrow;
                 Fenetre_Principal.IsEnabled = true;
                 this.Close();
             }

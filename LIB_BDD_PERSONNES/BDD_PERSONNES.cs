@@ -18,62 +18,66 @@ namespace LIB_BDD_PERSONNES
             "Password=YOUR_PASSWORD;MultipleActiveResultSets=False;Encrypt=True;" +
             "TrustServerCertificate=False;Connection Timeout=30;";
 
-        public List<PERSONNE> Get_All_Personnes()
+        public async Task<List<PERSONNE>> Get_All_Personnes()
         {
             using SqlConnection Base = new SqlConnection(CHAINE_CONNEXION);
 
             var rqt = "SELECT * from personne";
 
-            return Base.Query<PERSONNE>(rqt).ToList();
+            var resultat = await Base.QueryAsync<PERSONNE>(rqt);
+
+            return resultat.ToList();
         }
 
-        public void Ajouter_Personne(string P_nom, string P_pernom)
+        public async Task Ajouter_Personne(string P_nom, string P_pernom)
         {
             using SqlConnection Base = new SqlConnection(CHAINE_CONNEXION);
 
             var rqt = "INSERT INTO personne (Nom, Prenom) values (@NOM, @PRENOM)";
 
-            Base.Execute(rqt, new { NOM = P_nom, PRENOM = P_pernom });
+            await Base.ExecuteAsync(rqt, new { NOM = P_nom, PRENOM = P_pernom });
 
         }
 
-        public void Suprimer_Personne(int P_id)
+        public async Task Suprimer_Personne(int P_id)
         {
             using SqlConnection Base = new SqlConnection(CHAINE_CONNEXION);
 
             var rqt = "DELETE FROM personne where id = @ID";
 
-            Base.Execute(rqt, new { ID = P_id });
+            await Base.ExecuteAsync(rqt, new { ID = P_id });
 
         }
 
-        public PERSONNE Get_Personne_By_Id(int P_id)
+        public async Task<PERSONNE> Get_Personne_By_Id()
         {
+            int P_id = 4;
             using SqlConnection Base = new SqlConnection(CHAINE_CONNEXION);
 
             var rqt = "SELECT * from personne where id = @ID";
 
-            return Base.QueryFirst<PERSONNE>(rqt, new { ID = P_id });
+            return await Base.QueryFirstAsync<PERSONNE>(rqt, new { ID = P_id });
 
         }
 
-        public void Modifier_Personne(int P_id, string P_nom, string P_prenom)
+
+        public async Task Modifier_Personne(int P_id, string P_nom, string P_prenom)
         {
             using SqlConnection Base = new SqlConnection(CHAINE_CONNEXION);
 
             var rqt = "UPDATE personne set nom = @NOM,prenom = @PRENOM where id = @ID";
 
-            Base.Execute(rqt, new {NOM = P_nom, PRENOM = P_prenom, ID = P_id});
+            await Base.ExecuteAsync(rqt, new {NOM = P_nom, PRENOM = P_prenom, ID = P_id});
 
         }
 
-        public void Delete_All()
+        public async Task Delete_All()
         {
             using SqlConnection Base = new SqlConnection(CHAINE_CONNEXION);
 
             var rqt = "DELETE FROM personne";
 
-            Base.Execute(rqt);
+            await Base.ExecuteAsync(rqt);
 
         }
     }

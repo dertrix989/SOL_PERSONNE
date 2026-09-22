@@ -25,12 +25,14 @@ namespace IHM_PERSONNES
             InitializeComponent();
         }
 
-        private void BtnSupprimer_Click(object sender, RoutedEventArgs e)
+        private async void BtnSupprimer_Click(object sender, RoutedEventArgs e)
         {   
             try
             {
                 var id = Fenetre_Principal.La_Coordination.personne_select.Id;
-                Fenetre_Principal.La_Coordination.Supprimer_Personnes(id);
+                Cursor = Cursors.Wait;
+                await Fenetre_Principal.La_Coordination.Supprimer_Personnes(id);
+                Cursor = Cursors.Arrow;
                 Fenetre_Principal.IsEnabled = true;
                 this.Close();
             }
