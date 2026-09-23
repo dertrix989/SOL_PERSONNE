@@ -5,20 +5,20 @@ namespace TEST_LIB_BDD
 {
     internal class Program
     {
-        static void Main(string[] args)
+        static async Task Main(string[] args)
         {
-            //Faker Generateur = new Faker("fr");
-            BDD_PERSONNES Base = new BDD_PERSONNES();
+            Faker Generateur = new Faker("en");
+            
 
-            Base.Delete_All();
+            BDD_PERSONNES.Get_Instance().Delete_All().Wait();
 
-            //for (int index = 0; index < 100; index++)
-            //{
-            //    Base.Ajouter_Personne(Generateur.Name.FirstName(), Generateur.Name.LastName());
-            //}
+            for (int index = 0; index < 200; index++)
+            {
+                BDD_PERSONNES.Get_Instance().Ajouter_Personne(Generateur.Name.FirstName(), Generateur.Name.LastName()).Wait();
+            }
 
 
-            //Base.Get_All_Personnes().ForEach((x) => Console.WriteLine(x.Nom));
+            BDD_PERSONNES.Get_Instance().Get_All_Personnes().Wait();
 
         }
     }

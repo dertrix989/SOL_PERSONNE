@@ -38,7 +38,9 @@ namespace IHM_PERSONNES
             }
             catch(Exception E)
             {
-                MessageBox.Show(E.Message);
+               MessageBox.Show(E.Message);
+               await Task.Delay(3000);
+                
             }
         }
     }

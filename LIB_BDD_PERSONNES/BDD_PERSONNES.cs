@@ -12,11 +12,29 @@ namespace LIB_BDD_PERSONNES
     }
     public class BDD_PERSONNES
     {
+
+
+        static BDD_PERSONNES Instance = null;
   
         const string CHAINE_CONNEXION = "Server=tcp:sql-mf.database.windows.net,1433;" +
             "Initial Catalog=BDD_PERSONNES;Persist Security Info=False;User ID=USER_BDD;" +
             "Password=YOUR_PASSWORD;MultipleActiveResultSets=False;Encrypt=True;" +
             "TrustServerCertificate=False;Connection Timeout=30;";
+
+        BDD_PERSONNES()
+        {
+
+        }
+
+        public static BDD_PERSONNES Get_Instance()
+        {
+            if (Instance == null)
+            {
+                Instance = new BDD_PERSONNES();
+            }
+            return Instance;
+        }
+
 
         public async Task<List<PERSONNE>> Get_All_Personnes()
         {
